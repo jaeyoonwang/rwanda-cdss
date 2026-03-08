@@ -1,0 +1,45 @@
+# Environment and secrets
+.env
+*.env.local
+
+# Knowledge base outputs (large generated files — re-run pipeline to regenerate)
+guidelines/malaria/output/
+guidelines/hiv/output/
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# macOS
+.DS_Store
+._*
+
+# Claude Code local settings (developer-specific)
+.claude/
+
+# Compiled Swift binary (macOS-specific)
+# Rebuild with: swiftc guidelines/hiv/render_pdf_all_pages.swift -o guidelines/hiv/pdf_renderer
+guidelines/hiv/pdf_renderer
+
+# Eval React dashboard dependencies and build artifacts
+eval/node_modules/
+eval/dist/
+
+# Eval result files (re-run eval to regenerate)
+eval/results/*.json
+
+# Logs
+*.log

@@ -1,0 +1,105 @@
+{
+  "_comment": "Cross-guideline clinical relationship map. Encodes known coinfection scenarios, drug interactions, and cross-cutting clinical situations that require both specialist agents. Update this file as clinical knowledge evolves — no code changes needed.",
+
+  "coinfection_scenarios": [
+    {
+      "id": "hiv_malaria_coinfection",
+      "conditions": ["hiv", "malaria"],
+      "triggers": [
+        "hiv positive", "hiv+", "hiv infected", "plhiv", "person living with hiv",
+        "antiretroviral", "art", "arv", "arvs",
+        "efavirenz", "nevirapine", "lopinavir", "ritonavir", "dolutegravir",
+        "tenofovir", "lamivudine", "tdf", "3tc", "dtg", "efv", "nvp",
+        "cd4", "viral load", "immunocompromised", "immune suppressed",
+        "coinfection", "co-infection", "dual infection"
+      ],
+      "routing": "BOTH",
+      "priority": "high",
+      "clinical_note": "HIV-positive patients with malaria require evaluation of both conditions. ARV-antimalarial drug interactions must be checked before prescribing treatment.",
+      "interaction_flags": ["arv_antimalarial_interaction"]
+    },
+    {
+      "id": "pmtct_malaria_pregnancy",
+      "conditions": ["hiv", "malaria"],
+      "triggers": [
+        "pmtct", "prevention of mother to child", "pregnant hiv",
+        "hiv positive pregnant", "antenatal hiv"
+      ],
+      "routing": "BOTH",
+      "priority": "high",
+      "clinical_note": "Pregnant patients with HIV require both PMTCT protocol (HIV) and malaria-in-pregnancy management. Drug interactions between ARVs and malaria drugs during pregnancy must be assessed.",
+      "interaction_flags": ["arv_antimalarial_interaction", "pregnancy_safety"]
+    },
+    {
+      "id": "immunocompromised_malaria",
+      "conditions": ["hiv", "malaria"],
+      "triggers": [
+        "immunocompromised", "immune deficient", "low cd4", "cd4 <200",
+        "aids", "opportunistic", "severely immunosuppressed"
+      ],
+      "routing": "BOTH",
+      "priority": "medium",
+      "clinical_note": "Severely immunocompromised patients (CD4 <200) with malaria may present atypically and have altered drug metabolism. Both HIV status management and malaria treatment require coordinated review.",
+      "interaction_flags": ["immunosuppression_complication"]
+    }
+  ],
+
+  "drug_interactions": {
+    "_comment": "Known clinically significant interactions between ARVs and antimalarials. All require clinical assessment before prescribing.",
+    "efavirenz": {
+      "interacts_with": ["Artemether-Lumefantrine"],
+      "mechanism": "CYP3A4 induction reduces lumefantrine exposure by ~40-50%. Increased risk of malaria treatment failure.",
+      "severity": "significant",
+      "recommendation": "Avoid AL when patient is on EFV. Use DHAP (dihydroartemisinin-piperaquine) as the preferred alternative antimalarial — piperaquine has a more favourable interaction profile with EFV than lumefantrine. If DHAP unavailable, seek specialist guidance."
+    },
+    "nevirapine": {
+      "interacts_with": ["Artemether-Lumefantrine"],
+      "mechanism": "CYP3A4 induction reduces lumefantrine plasma levels.",
+      "severity": "moderate",
+      "recommendation": "Monitor for treatment failure. DHAP may be preferred."
+    },
+    "lopinavir_ritonavir": {
+      "interacts_with": ["Artemether-Lumefantrine", "DHAP", "Artesunate-Pyronaridine"],
+      "mechanism": "CYP3A4 inhibition increases antimalarial drug exposure; significant risk of QT prolongation and potentially fatal cardiac arrhythmia.",
+      "severity": "significant",
+      "recommendation": "Do NOT prescribe AL with LPV/r. Use DHAP as the preferred alternative (less QT-prolonging interaction). If DHAP unavailable, specialist guidance required. Rwanda malaria guidelines note conflicting study results but clinical pharmacology mandates avoiding AL+LPV/r."
+    },
+    "ritonavir": {
+      "interacts_with": ["Artemether-Lumefantrine", "DHAP"],
+      "mechanism": "CYP3A4 inhibition — same as LPV/r. Boosted PI combinations raise antimalarial drug levels, QT prolongation risk.",
+      "severity": "significant",
+      "recommendation": "Avoid AL with ritonavir-boosted regimens. Use DHAP if available. Specialist review required."
+    },
+    "dolutegravir": {
+      "interacts_with": [],
+      "mechanism": "Minimal CYP3A4 involvement. Low interaction risk with most antimalarials.",
+      "severity": "low",
+      "recommendation": "No dose adjustment typically required. Standard malaria treatment guidelines apply."
+    }
+  },
+
+  "routing_keywords": {
+    "_comment": "Keywords that trigger MALARIA-only or HIV-only routing when no cross-cutting triggers are found.",
+    "malaria_primary": [
+      "rdt positive", "rdt negative", "blood smear", "malaria positive",
+      "plasmodium", "fever malaria", "artemether", "artesunate", "lumefantrine",
+      "al dose", "dhap", "aspy", "quinine", "simple malaria", "severe malaria",
+      "malaria in pregnancy", "malaria prophylaxis", "malaria diagnosis"
+    ],
+    "hiv_primary": [
+      "art initiation", "art regimen", "art failure", "viral suppression",
+      "viral load undetectable", "cd4 count", "who stage", "oi prophylaxis",
+      "cotrimoxazole prophylaxis", "isoniazid prophylaxis", "tpt",
+      "pmtct", "antenatal hiv", "infant prophylaxis", "early infant diagnosis",
+      "adherence counseling", "switch regimen", "treatment failure hiv",
+      "opportunistic infection", "cryptococcal", "tb hiv", "ptb hiv"
+    ]
+  },
+
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2026-03-06",
+    "clinical_reviewer": "TBD — requires sign-off by clinical team before deployment",
+    "notes": "All drug interaction severities are based on WHO and published pharmacokinetic data. Clinical judgment must always supplement these rules."
+  }
+}

@@ -1,0 +1,23 @@
+# ── Core LLM APIs ───────────────────────────────────────────────────────────────
+openai>=1.40.0
+anthropic>=0.34.0
+
+# ── PDF Processing (pipeline only) ──────────────────────────────────────────────
+pdfplumber>=0.11.0          # Malaria pipeline: text + table extraction
+pymupdf>=1.24.0             # Both pipelines: PDF page rendering (no poppler needed)
+pypdf>=4.3.0                # PDF metadata reading
+Pillow>=10.0.0              # Image processing
+
+# ── REST API ─────────────────────────────────────────────────────────────────────
+fastapi>=0.112.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.0.0
+
+# ── Development / Utilities ───────────────────────────────────────────────────────
+python-dotenv>=1.0.0        # Load .env file for local development
+
+# ── Optional: vector store (for production semantic search) ─────────────────────
+# Uncomment the appropriate backend:
+# faiss-cpu>=1.8.0          # Local vector search (CPU)
+# chromadb>=0.5.0           # Local persistent vector store
+# pinecone-client>=4.0.0    # Pinecone cloud vector store
